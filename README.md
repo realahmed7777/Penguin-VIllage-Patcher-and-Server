@@ -76,7 +76,11 @@ use 'start_quick_offline' to patch the game apk quickly, then run the penguin_se
  offline mode caallow configured inside the game from the ice home, though require restart to apply changes
 
 for multiplayer configuration ise the 'start_gui' to manage connections (i havent tested multiplayer to be honest, but if it work it would be self hosted)
+i have ran the server on my pc host while the game on an android emulator that support 32bit games, for windows there there is an app called bluestack that you can make a 32bit emulator in it
 
+for linux you can waydoid for playing the game
+
+more details are in documentation.txt i think
 
 The server supports:
 
