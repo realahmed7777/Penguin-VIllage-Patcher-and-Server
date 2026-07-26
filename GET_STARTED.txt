@@ -1,0 +1,105 @@
+PENGUIN VILLAGE — GET STARTED
+=============================
+
+WHICH DEVICE OPENS WHAT?
+------------------------
+PC / Linux host:
+  • Run the patcher.
+  • Run the Python server.
+  • Open the Web Admin page in Firefox.
+  • Keep the server running while the game is open.
+
+Waydroid / Android emulator / Android device:
+  • Install the patched APK.
+  • Open and play Penguin Village.
+  • Do not run the Python server inside the emulator.
+
+
+FASTEST OFFLINE SETUP
+---------------------
+On the PC, open a terminal in this folder and run:
+
+  chmod +x *.py tools/*.py
+  python install_dependencies.py
+  python check_requirements.py
+  python start_quick_offline.py
+
+Firefox opens the Instant Offline Setup page.
+
+1. Choose the original Penguin Village APK.
+2. Press “Set Up Offline Game”.
+3. Download the generated PenguinVillage-instant-offline.apk.
+4. Install that APK inside Waydroid or your Android emulator.
+5. Keep the PC server running while playing.
+
+The quick setup is designed for Waydroid on the same PC. It uses:
+
+  Game server:  http://192.168.240.1:8080/PenguinServer
+  Web Admin:    http://192.168.240.1:8081/
+
+Offline mode does not require an admin username or password.
+
+To open Web Admin from the PC, use:
+
+  http://127.0.0.1:8081/
+
+
+FULL PATCHER
+------------
+Use this when you want multiplayer or custom addresses:
+
+  python start_gui.py
+
+The full patcher opens in Firefox on the PC. Choose the APK, mode, server URL,
+and output name, then patch it.
+
+
+STARTING THE SERVER MANUALLY
+----------------------------
+On the PC:
+
+  python3 server_offline_profiles_integrated.py
+
+Default local addresses:
+
+  Game server:  http://127.0.0.1:8080/PenguinServer
+  Web Admin:    http://127.0.0.1:8081/
+
+Stop the server with Ctrl+C.
+
+
+FILES YOU MAY USE
+-----------------
+  start_quick_offline.py
+      One-button offline setup for Waydroid.
+
+  start_gui.py
+      Full patcher for offline, LAN multiplayer, or custom server addresses.
+
+  server_offline_profiles_integrated.py
+      The game server and Web Admin panel. Run this on the PC.
+
+  DOCUMENTATION.txt
+      Full user guide, multiplayer setup, import/export, and troubleshooting.
+
+  ADMIN_LOGIN.txt
+      Stores the admin username, password, and URL when password protection is used.
+      Offline profile mode does not require the password.
+
+WINDOWS AND LINUX
+-----------------
+All launchers are now Python files and use the same commands on both systems.
+
+Windows:
+  Open Command Prompt or PowerShell in this folder, then use:
+    py start_quick_offline.py
+  or:
+    py start_gui.py
+
+Linux:
+  Open a terminal in this folder, then use:
+    python3 start_quick_offline.py
+  or:
+    python3 start_gui.py
+
+The APK is selected on the host computer. Install the generated APK inside the Android device, emulator, or Waydroid.

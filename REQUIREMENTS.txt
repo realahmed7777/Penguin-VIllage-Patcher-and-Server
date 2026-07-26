@@ -1,0 +1,21 @@
+Penguin Patcher v5 source requirements
+
+End-user release package:
+- Java 8+ runtime, unless a redistributable OpenJDK runtime is bundled
+- A prebuilt self-contained CecilPatcher helper included by the distributor
+- uber-apk-signer.jar included by the distributor
+
+Source/development build:
+- Python 3.10+
+- Java 8+
+- .NET 8 SDK (only to compile/publish the Cecil helper)
+
+Removed dependencies:
+- Mono runtime
+- mcs compiler
+- Android SDK Build Tools
+- zipalign
+- apksigner from the Android SDK
+- keytool
+
+Signing uses uber-apk-signer in --skipZipAlign mode. Zip alignment is optional for local installation and is mainly required for Play Store distribution.

@@ -1,0 +1,41 @@
+THIRD-PARTY NOTICES
+
+The original source code of Penguin Village Preservation Kit is licensed under
+the MIT License contained in the root LICENSE file.
+
+This distribution also contains third-party software that remains licensed
+under its respective license terms. Those third-party licenses apply to the
+corresponding third-party components and do not change the license of this
+project's original source code.
+
+Copies of the applicable license and notice texts are included in the
+third_party_licenses directory.
+
+1. Mono.Cecil 0.11.6
+   Project: https://github.com/jbevain/cecil
+   License: MIT License
+   Use: Inspection and modification of managed .NET assemblies by CecilPatcher.
+   License text: third_party_licenses/Mono.Cecil/LICENSE.txt
+
+2. uber-apk-signer 1.3.0
+   Project: https://github.com/patrickfav/uber-apk-signer
+   License: Apache License 2.0
+   Use: Signing and verification of patched APK files.
+   License text: third_party_licenses/uber-apk-signer/LICENSE.txt
+   Notice text: third_party_licenses/uber-apk-signer/NOTICE.txt
+
+3. Microsoft .NET Runtime 8.0.29
+   Project: https://github.com/dotnet/runtime
+   Primary license: MIT License
+   Use: Runtime components included with the self-contained CecilPatcher helper.
+   License text: third_party_licenses/dotnet-runtime/LICENSE.txt
+   Third-party notices:
+   third_party_licenses/dotnet-runtime/ThirdPartyNotices.txt
+
+OPTIONAL EXTERNAL SOFTWARE NOT INCLUDED
+
+A Java runtime is required to execute uber-apk-signer. No Java or OpenJDK
+runtime is included in this package. Any separately obtained Java runtime
+remains subject to the terms supplied by its distributor.
+
+No original Penguin Village APK, game assets, or patched APK is included.

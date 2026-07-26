@@ -1,0 +1,352 @@
+PENGUIN VILLAGE PATCHER AND SERVER — USER GUIDE
+================================================
+
+1. WHAT THIS PACKAGE DOES
+-------------------------
+This package patches Penguin Village so the abandoned online service can be
+replaced by a server running on your own PC.
+
+It includes:
+  • Instant one-button offline setup.
+  • Full patcher with custom server addresses.
+  • Local profiles and persistent saves.
+  • LAN multiplayer.
+  • Web Admin for players, saves, settings, imports, and exports.
+  • Configuration import/export.
+  • Player import/export and multi-selection.
+
+
+2. PC VS EMULATOR
+-----------------
+Run these on the PC:
+  • start_quick_offline.py
+  • start_gui.py
+  • server_offline_profiles_integrated.py
+  • Web Admin in Firefox
+
+Run this inside Waydroid, another Android emulator, or an Android device:
+  • The patched Penguin Village APK
+
+The Python server stays on the PC. The Android game connects to it over the
+virtual or local network.
+
+
+3. FIRST-TIME DEPENDENCIES
+--------------------------
+From a terminal opened in this folder:
+
+  chmod +x *.py tools/*.py
+  python install_dependencies.py
+  python check_requirements.py
+
+Required commands:
+  • python3
+  • mono
+  • Java 8+ runtime
+  • self-contained CecilPatcher helper (included in release builds)
+  • uber-apk-signer.jar (downloaded by install_dependencies.py)
+
+The .NET helper restores Mono.Cecil from NuGet when built. Release users receive the compiled self-contained helper.
+
+
+4. INSTANT OFFLINE MODE
+-----------------------
+Run on the PC:
+
+  python start_quick_offline.py
+
+Firefox opens the simple setup page.
+
+1. Select the original APK.
+2. Click “Set Up Offline Game”.
+3. Save the generated APK.
+4. Install it in Waydroid.
+5. Leave the integrated server running on the PC.
+
+This mode automatically:
+  • Enables offline profile auto-login.
+  • Disables multiplayer.
+  • Closes account registration.
+  • Uses game port 8080 and admin port 8081.
+  • Uses the Waydroid host address 192.168.240.1.
+  • Removes the Web Admin password requirement.
+
+PC Web Admin address:
+
+  http://127.0.0.1:8081/
+
+Waydroid Web Admin address:
+
+  http://192.168.240.1:8081/
+
+
+5. FULL PATCHER
+---------------
+Run on the PC:
+
+  python start_gui.py
+
+Use the full patcher for:
+  • LAN multiplayer.
+  • A physical Android phone or tablet.
+  • A different emulator network address.
+  • Custom game or admin URLs.
+
+Patcher modes:
+
+  ONLINE
+    Redirects the original game server. Use this for normal accounts and
+    multiplayer.
+
+  OFFLINE
+    Redirects the server and changes the Visit Icebergs button to Web Admin.
+    Use this for simple local play and local profile management.
+
+
+6. WEB ADMIN
+------------
+Start the server on the PC:
+
+  python3 server_offline_profiles_integrated.py
+
+Then open:
+
+  http://127.0.0.1:8081/
+
+When offline profile auto-login is enabled, Web Admin does not ask for a
+username or password.
+
+When password protection is active, the current details are written to:
+
+  ADMIN_LOGIN.txt
+
+Keep that file private because the password is stored as readable text.
+
+
+7. SETTING UP LAN MULTIPLAYER
+-----------------------------
+LAN multiplayer lets two or more Android clients connect to the same server on
+your PC.
+
+A. Find the PC address
+~~~~~~~~~~~~~~~~~~~~~~
+For Waydroid on the same PC, normally use:
+
+  192.168.240.1
+
+For phones, tablets, or another computer on the same Wi-Fi/LAN, find the PC's
+LAN IPv4 address. On Linux, try:
+
+  hostname -I
+
+Example LAN address:
+
+  192.168.1.50
+
+Use the address belonging to the same network as the Android devices. Do not
+use 127.0.0.1 because that always means “this device itself.”
+
+B. Configure the server
+~~~~~~~~~~~~~~~~~~~~~~~
+1. Start the server on the PC.
+2. Open http://127.0.0.1:8081/settings
+3. Set:
+
+   Multiplayer mode: LAN only
+   Registration mode: Closed — admin creates accounts
+   Offline profile auto-login: Off
+   Game host: 0.0.0.0
+   Game port: 8080
+
+4. Leave Allowed IP addresses or CIDRs empty for ordinary LAN use, or restrict
+   it to your subnet, for example:
+
+   192.168.1.0/24
+
+5. Save the settings.
+6. Restart the server when the page says a restart is required.
+
+Why disable offline profile auto-login?
+  Multiplayer clients need separate authenticated accounts. Offline auto-login
+  is intended to attach requests automatically to one local profile.
+
+C. Create player accounts
+~~~~~~~~~~~~~~~~~~~~~~~~~
+With Registration set to Closed:
+
+1. Open Web Admin on the PC.
+2. Open Players or Create Player.
+3. Create a separate username/password for every player/device.
+
+You may instead set Registration to LAN, allowing local clients to register,
+but admin-created accounts are simpler and safer.
+
+D. Patch the APK for multiplayer
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Run:
+
+  python start_gui.py
+
+Choose ONLINE mode and set the game URL to the PC address.
+
+Waydroid on the same PC:
+
+  http://192.168.240.1:8080/PenguinServer
+
+Phone or another emulator on the LAN, example:
+
+  http://192.168.1.50:8080/PenguinServer
+
+Patch the APK and install the same patched APK on every participating Android
+client.
+
+E. Connect and play
+~~~~~~~~~~~~~~~~~~~
+1. Keep the server running on the PC.
+2. Open Penguin Village on each Android client.
+3. Sign in with a different account on each client.
+4. Use the game's search/visit features to find the other player.
+
+F. Firewall
+~~~~~~~~~~~
+If clients cannot connect, allow incoming TCP traffic to:
+
+  8080 — game API
+  8081 — Web Admin, only if you want to open it from another device
+
+For better security, keep the admin page limited to the PC whenever possible.
+
+
+8. MULTIPLAYER MODES
+--------------------
+Off
+  No player search or visiting. Best for a private offline game.
+
+LAN only
+  Allows multiplayer clients from local/private networks.
+
+Online
+  Allows permitted remote addresses. Do not expose the server directly to the
+  internet unless you understand firewalling, authentication, and port
+  forwarding.
+
+Registration modes:
+
+Closed
+  Only Web Admin can create accounts.
+
+LAN
+  Local-network clients may create accounts.
+
+Open
+  Any client permitted by the network rules may register.
+
+
+9. CONFIGURATION IMPORT AND EXPORT
+----------------------------------
+Open Server Settings in Web Admin.
+
+Export configuration:
+  Downloads the current server settings as a JSON file.
+
+Import configuration:
+  Select a previously exported configuration file and import it.
+
+After importing, restart the server if hosts or ports changed.
+
+Configuration files can contain network and password-related settings. Treat
+them as private files.
+
+
+10. PLAYER SELECTION, IMPORT, AND EXPORT
+----------------------------------------
+On the Players page:
+
+Normal left-click
+  Selects one player and clears the previous selection.
+
+Ctrl + left-click
+  Adds or removes individual players from the selection.
+
+Shift + left-click
+  Selects a continuous range from the previous selected player.
+
+Select All
+  Selects every displayed player.
+
+Clear Selection
+  Removes the current selection.
+
+Export Selected Players
+  Downloads the selected profiles as a .penguinplayers bundle.
+
+Import Players
+  Restores players from a compatible .penguinplayers bundle.
+
+Delete Selected
+  Deletes all selected profiles. Export a backup first if the profiles matter.
+
+
+11. DATA AND BACKUPS
+--------------------
+The server stores its data in:
+
+  penguin_data/
+
+Important files may include:
+  • server_settings.json
+  • player/profile data
+  • exported files
+  • quick_offline_server.log
+
+Back up the whole penguin_data folder before major changes.
+
+
+12. TROUBLESHOOTING
+-------------------
+The game receives 403 Unknown or unauthenticated player
+  • For offline play, enable Offline profile auto-login.
+  • For multiplayer, disable offline auto-login and sign in with a valid player
+    account.
+
+The game cannot reach the server
+  • Confirm the Python server is still running on the PC.
+  • Confirm the APK was patched with the correct PC address.
+  • Do not use 127.0.0.1 inside Android unless the server runs inside Android.
+  • For Waydroid, try 192.168.240.1.
+  • Check the PC firewall and port 8080.
+
+Opening /PenguinServer in Firefox gives 404
+  This can be normal. The game sends specific POST requests and query
+  parameters; a plain browser GET is not the same request.
+
+Web Admin cannot be opened from Android
+  • Confirm admin_host is 0.0.0.0.
+  • Confirm port 8081 is allowed through the firewall.
+  • Use the PC address, not 127.0.0.1.
+
+Quick offline setup does not suit my emulator
+  Use python start_gui.py and enter the host address used by that emulator.
+
+The server starts with old settings
+  Existing penguin_data/server_settings.json values override fresh defaults.
+  Change them in Web Admin, import another configuration, or back up and remove
+  the settings file to regenerate defaults.
+
+CROSS-PLATFORM LAUNCHERS
+========================
+The former .sh files were replaced by Python launchers. They work on Windows and Linux as long as Python and the required external tools are installed.
+
+Windows commands:
+  py install_dependencies.py
+  py check_requirements.py
+  py start_quick_offline.py
+  py start_gui.py
+
+Linux commands:
+  python3 install_dependencies.py
+  python3 check_requirements.py
+  python3 start_quick_offline.py
+  python3 start_gui.py
+
+The patching engine is now patch_penguin_apk_modes.py. The browser GUI calls it through the same Python interpreter used to launch the GUI.

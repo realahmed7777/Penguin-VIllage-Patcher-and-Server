@@ -1,0 +1,11 @@
+{
+  "game_host": "0.0.0.0",
+  "game_port": 8080,
+  "admin_host": "0.0.0.0",
+  "admin_port": 8081,
+  "admin_password": "penguin-admin",
+  "multiplayer": "off",
+  "registration": "closed",
+  "allow_cidrs": [],
+  "offline_profiles": true
+}

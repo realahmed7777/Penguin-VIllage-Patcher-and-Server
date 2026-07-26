@@ -1,0 +1,60 @@
+{
+  "id": "local-player-1",
+  "password": "localpass",
+  "username": "LocalPlayer",
+  "identity": {
+    "playerID": "local-player-1",
+    "username": "LocalPlayer",
+    "fullName": "",
+    "email": "",
+    "expPts": 0,
+    "totalLikes": 0,
+    "totalReferrals": 0,
+    "avatar": 0,
+    "fbID": "",
+    "fbName": "",
+    "groupName": "",
+    "groupJoinTime": "",
+    "visitOff": 0
+  },
+  "dateJoined": "2026-07-26 19:33:29",
+  "lastCheckin": "2026-07-26 19:33:29",
+  "daysRow": 1,
+  "freePull": 0,
+  "gold": 100,
+  "silver": 1000,
+  "expPts": 0,
+  "platform": "Android",
+  "currIcebergID": "iceberg-e2ada038209b437a",
+  "referredBy": "",
+  "currDate": "2026-07-26 19:33:29",
+  "penguins": [],
+  "playerAwards": [],
+  "items": [],
+  "icebergs": [
+    {
+      "playerID": "local-player-1",
+      "icebergID": "iceberg-e2ada038209b437a",
+      "displayName": "LocalPlayer's Iceberg",
+      "iceColor": "",
+      "lastIceColored": "2026-07-26 19:33:29",
+      "iglooColor": "",
+      "lastIglooColored": "2026-07-26 19:33:29",
+      "lastCleaned": "2026-07-26 19:33:29",
+      "fireType": 0,
+      "fireLastFed": "2026-07-26 19:33:29",
+      "fireXPos": 0.0,
+      "fireZPos": 0.0,
+      "numLikes": 0,
+      "ambience": ""
+    }
+  ],
+  "newsItems": [],
+  "ambiences": [],
+  "_server": {
+    "createdAt": "2026-07-26 19:33:29",
+    "updatedAt": "2026-07-26 19:33:29",
+    "visitorActions": [],
+    "extra": {}
+  }
+}

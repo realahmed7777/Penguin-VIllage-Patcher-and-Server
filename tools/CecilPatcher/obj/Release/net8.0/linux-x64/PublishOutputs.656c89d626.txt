@@ -1,0 +1,2 @@
+/home/realx77/Applications/Final Penguin/penguin_patcher_v5_mit_source/tools/cecil-patcher/linux-x64/CecilPatcher.pdb
+/home/realx77/Applications/Final Penguin/penguin_patcher_v5_mit_source/tools/cecil-patcher/linux-x64/CecilPatcher

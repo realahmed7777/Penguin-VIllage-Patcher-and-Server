@@ -1,0 +1,7 @@
+Penguin Village Web Admin login
+================================
+Username: admin
+Password: penguin-admin
+Admin URL: http://127.0.0.1:8081/
+
+This file contains the password in plain text. Keep it private.
