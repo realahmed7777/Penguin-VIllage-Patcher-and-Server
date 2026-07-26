@@ -17,7 +17,7 @@ import penguin_apk_patcher_gui_modes as base
 SCRIPT_DIR = Path(__file__).resolve().parent
 DATA_DIR = SCRIPT_DIR / "penguin_data"
 SETTINGS_FILE = DATA_DIR / "server_settings.json"
-SERVER_SCRIPT = SCRIPT_DIR / "server_offline_profiles_integrated.py"
+SERVER_SCRIPT = SCRIPT_DIR / "penguin_server.py"
 SERVER_LOG = DATA_DIR / "quick_offline_server.log"
 
 GAME_URL = "http://192.168.240.1:8080/PenguinServer"

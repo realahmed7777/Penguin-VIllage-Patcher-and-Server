@@ -58,7 +58,7 @@ STARTING THE SERVER MANUALLY
 ----------------------------
 On the PC:
 
-  python3 server_offline_profiles_integrated.py
+  python3 penguin_server.py
 
 Default local addresses:
 
@@ -76,7 +76,7 @@ FILES YOU MAY USE
   start_gui.py
       Full patcher for offline, LAN multiplayer, or custom server addresses.
 
-  server_offline_profiles_integrated.py
+  penguin_server.py
       The game server and Web Admin panel. Run this on the PC.
 
   DOCUMENTATION.txt

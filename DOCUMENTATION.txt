@@ -21,7 +21,7 @@ It includes:
 Run these on the PC:
   • start_quick_offline.py
   • start_gui.py
-  • server_offline_profiles_integrated.py
+  • penguin_server.py
   • Web Admin in Firefox
 
 Run this inside Waydroid, another Android emulator, or an Android device:
@@ -107,7 +107,7 @@ Patcher modes:
 ------------
 Start the server on the PC:
 
-  python3 server_offline_profiles_integrated.py
+  python3 penguin_server.py
 
 Then open:
 
