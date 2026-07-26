@@ -72,22 +72,11 @@ python build_helpers.py
 ## Running
 
 ### Quick Offline
+use 'start_quick_offline' to patch the game apk quickly, then run the penguin_server.py server adn you can play by pressing the new user button in the game
+ offline mode caallow configured inside the game from the ice home, though require restart to apply changes
 
-```bash
-python start_quick_offline.py
-```
+for multiplayer configuration ise the 'start_gui' to manage connections (i havent tested multiplayer to be honest, but if it work it would be self hosted)
 
-### Full GUI
-
-```bash
-python start_gui.py
-```
-
-## Server
-
-The project uses a single unified server:
-
-- `penguin_server.py`
 
 The server supports:
 
@@ -99,6 +88,9 @@ The server supports:
 - Registration modes
 
 Behavior is controlled entirely through the configuration.
+offline mode caallow configured inside the game from the ice home, though require restart to apply changes
+there is admin login file that contain the password and username if you want to access the admin configuration rom browser
+
 
 ## Licensing
 
