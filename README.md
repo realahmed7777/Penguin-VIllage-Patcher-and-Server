@@ -72,11 +72,13 @@ python build_helpers.py
 ## Running
 
 ### Quick Offline
+
+use the 1.0.2 version of the game then
 use 'start_quick_offline' to patch the game apk quickly, then run the penguin_server.py server adn you can play by pressing the new user button in the game
  offline mode caallow configured inside the game from the ice home, though require restart to apply changes
 
-for multiplayer configuration ise the 'start_gui' to manage connections (i havent tested multiplayer to be honest, but if it work it would be self hosted)
-i have ran the server on my pc host while the game on an android emulator that support 32bit games, for windows there there is an app called bluestack that you can make a 32bit emulator in it
+for multiplayer configuration use the 'start_gui' to manage connections (i havent tested multiplayer to be honest, but if it work it would be self hosted)
+i have ran the server on my pc host while the game on an android emulator that support 32bit games, for windows there there is an app called bluestack that have both 64 and 32bit emulators in it
 
 for linux you can waydoid for playing the game
 
