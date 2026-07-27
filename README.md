@@ -6,12 +6,7 @@
 
 The release package includes all required runtime components.
 
-No installation of the following is required:
 
-- Mono
-- Android SDK
-- Android Studio
-- .NET Runtime
 
 Only the following are required:
 
